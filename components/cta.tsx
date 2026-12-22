@@ -2,6 +2,7 @@ import { Reveal } from './reveal'
 import { MagneticButton } from './magnetic-button'
 import { RegisterButton } from './register-button'
 import { LINKS } from '@/lib/links'
+import { REGISTRATION } from '@/lib/registration'
 
 export function CTA() {
   return (
@@ -23,8 +24,11 @@ export function CTA() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-8 max-w-xl text-pretty text-lg leading-relaxed text-paper/90 sm:text-xl">
-            Registration is open. Claim your team&apos;s spot and we&apos;ll see
-            you on the floor this season.
+            {REGISTRATION.isOpen
+              ? 'Registration is open. Claim your team\u2019s spot and we\u2019ll see you on the floor this season.'
+              : REGISTRATION.isOver
+                ? 'The 2026 season is over and registration is closed. Sign up for the CMBA newsletter to hear when the next one opens.'
+                : 'Registration opens soon. Sign up for the CMBA newsletter to hear when it does.'}
           </p>
         </Reveal>
         <Reveal delay={0.18}>

@@ -100,13 +100,14 @@ export function Calendar() {
     <section id="calendar" className="bg-paper-grey px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <Kicker>What's next</Kicker>
+          <Kicker>{REGISTRATION.isOver ? '2026 season' : "What's next"}</Kicker>
           <h2 className="mt-6 text-balance text-4xl font-extrabold tracking-tight text-ink sm:text-5xl md:text-6xl">
-            Mark the gym time.
+            {REGISTRATION.isOver ? 'That was 2026.' : 'Mark the gym time.'}
           </h2>
           <p className="mt-5 max-w-xl text-pretty text-lg text-muted">
             Three tournament weekends per division, October to November 2026.
             Every tournament is round-robin play for all age groups.
+            {REGISTRATION.isOver && ' Next season\u2019s dates are not posted yet.'}
           </p>
           <p className="mt-4 inline-flex items-baseline gap-2 text-base font-bold uppercase tracking-[0.12em] text-ink">
             <span className="text-2xl font-extrabold tracking-tight text-red">

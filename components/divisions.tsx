@@ -53,7 +53,7 @@ export function Divisions() {
         <div className="mt-14 flex flex-col items-center gap-5 rounded-[24px] border border-hairline bg-paper px-6 py-10 text-center">
           <p className="text-balance text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
             Every team. <span className="text-red">{REGISTRATION.priceLabel}.</span>{' '}
-            One flat price to play.
+            {REGISTRATION.isOver ? null : 'One flat price to play.'}
           </p>
           <RegisterButton tone="light" align="center" />
         </div>
