@@ -45,7 +45,7 @@ export function RegisterButton({
 }) {
   const reduce = useReducedMotion()
 
-  // When registration opens, flip REGISTRATION.isOpen + set registerHref.
+  // Open, not open yet, or over: decided by the dates in lib/registration.ts.
   if (REGISTRATION.isOpen && REGISTRATION.registerHref) {
     return (
       <div
@@ -87,7 +87,7 @@ export function RegisterButton({
       <div
         role="button"
         aria-disabled="true"
-        title={`Registration ${REGISTRATION.opensLabel.toLowerCase()}`}
+        title={REGISTRATION.isOver ? REGISTRATION.opensLabel : `Registration ${REGISTRATION.opensLabel.toLowerCase()}`}
         className={cn(
           'group relative inline-flex cursor-not-allowed items-center gap-2.5 overflow-hidden rounded-full border px-7 py-3.5 text-sm font-bold uppercase tracking-[0.12em] select-none',
           LOCKED_TONE[tone],
@@ -131,7 +131,7 @@ export function RegisterButton({
           />
         </span>
         {REGISTRATION.opensLabel}
-        {showPrice && (
+        {showPrice && !REGISTRATION.isOver && (
           <>
             <span aria-hidden="true" className="opacity-40">
               ·

@@ -13,6 +13,10 @@ import { Calendar } from '@/components/calendar'
 import { CTA } from '@/components/cta'
 import { SiteFooter } from '@/components/site-footer'
 
+// Rebuilt hourly, so the page changes by itself when registration opens or the
+// season ends (lib/registration.ts).
+export const revalidate = 3600
+
 export default function Home() {
   return (
     <>
